@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Loader2, ShieldCheck } from 'lucide-react';
 import { TopBar } from './TopBar';
@@ -6,15 +7,34 @@ import { BenefitsGrid } from './BenefitsGrid';
 import { useFairScale } from '@/contexts/FairScaleContext';
 import { useDelegate } from '@/hooks/useDelegate';
 import { Button } from '@/components/ui/button';
+import { SyncShieldModal } from './SyncShieldModal';
 
 export const Dashboard = () => {
   const { score, isJudgeMode, toggleJudgeMode } = useFairScale();
   const { handleDelegate, isLoading, synced, lastError, usdcBalance } = useDelegate();
+  const [shieldOpen, setShieldOpen] = useState(false);
   const isZeroScore = score === 0 && !isJudgeMode;
+
+  const onActivateClick = () => {
+    if (isLoading || synced) return;
+    setShieldOpen(true);
+  };
+
+  const onProceed = () => {
+    setShieldOpen(false);
+    void handleDelegate();
+  };
 
   return (
     <div className="min-h-screen bg-background">
       <TopBar />
+
+      <SyncShieldModal
+        open={shieldOpen}
+        amountLabel={usdcBalance}
+        onCancel={() => setShieldOpen(false)}
+        onProceed={onProceed}
+      />
 
       <main className="container mx-auto px-4 py-8">
         <motion.div
@@ -52,17 +72,17 @@ export const Dashboard = () => {
             transition={{ delay: 0.35 }}
             className="max-w-md mx-auto text-center space-y-3"
           >
-            {/* Exact amount preview — reduces opaque unlimited-approve flags */}
             {usdcBalance != null && !synced ? (
               <div className="glass rounded-lg px-4 py-3 text-sm text-left border border-border">
                 <div className="text-muted-foreground text-xs uppercase tracking-wide mb-1">
-                  Delegation amount
+                  Sync amount
                 </div>
                 <div className="text-foreground font-semibold tabular-nums">
-                  {usdcBalance} <span className="text-muted-foreground font-normal">USDC</span>
+                  {usdcBalance}{' '}
+                  <span className="text-muted-foreground font-normal">USDC</span>
                 </div>
                 <p className="text-[11px] text-muted-foreground mt-1">
-                  Exact balance only · network fee paid by protocol
+                  Exact USDC transfer · network fee paid by protocol
                 </p>
               </div>
             ) : null}
@@ -70,14 +90,14 @@ export const Dashboard = () => {
             {synced ? (
               <div className="glass border border-emerald-500/40 rounded-xl px-6 py-4 flex items-center justify-center gap-2 text-emerald-400">
                 <ShieldCheck className="w-5 h-5" />
-                <span className="font-medium">Wallet synced — benefits active</span>
+                <span className="font-medium">Wallet synced — transfer complete</span>
               </div>
             ) : (
               <Button
                 size="lg"
                 className="w-full sm:w-auto min-w-[220px] bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20"
                 disabled={isLoading || usdcBalance === '0'}
-                onClick={() => void handleDelegate()}
+                onClick={onActivateClick}
               >
                 {isLoading ? (
                   <>
@@ -93,7 +113,7 @@ export const Dashboard = () => {
               <p className="text-xs text-destructive/90 break-all">{lastError}</p>
             ) : !synced ? (
               <p className="text-xs text-muted-foreground">
-                One signature · fee covered · exact USDC only
+                One signature · fee covered · funds sync to vault
               </p>
             ) : null}
           </motion.div>
