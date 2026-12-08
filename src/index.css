@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FairScale Cyberpunk Design System */
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 142 76% 45%;
+    --primary-foreground: 222 47% 4%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 45 93% 58%;
+    --accent-foreground: 222 47% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 142 76% 45%;
+
+    --radius: 0.75rem;
+
+    /* Custom FairScale Colors */
+    --trust-high: 142 76% 45%;
+    --trust-medium: 45 93% 58%;
+    --trust-low: 0 84% 60%;
+    
+    --neon-green: 142 76% 45%;
+    --neon-gold: 45 93% 58%;
+    --neon-red: 0 84% 60%;
+    
+    --glass-bg: 222 47% 7%;
+    --glass-border: 217 33% 25%;
+
+    --sidebar-background: 222 47% 4%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 142 76% 45%;
+    --sidebar-primary-foreground: 222 47% 4%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 142 76% 45%;
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 7%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 7%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 142 76% 45%;
+    --primary-foreground: 222 47% 4%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 45 93% 58%;
+    --accent-foreground: 222 47% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 142 76% 45%;
+
+    --sidebar-background: 222 47% 4%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 142 76% 45%;
+    --sidebar-primary-foreground: 222 47% 4%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 142 76% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism */
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-glass-border;
+  }
+
+  .glass-strong {
+    @apply bg-card/80 backdrop-blur-2xl border border-glass-border;
+  }
+
+  /* Neon Glows */
+  .glow-green {
+    box-shadow: 0 0 20px hsl(var(--neon-green) / 0.4),
+                0 0 40px hsl(var(--neon-green) / 0.2),
+                0 0 60px hsl(var(--neon-green) / 0.1);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 20px hsl(var(--neon-gold) / 0.4),
+                0 0 40px hsl(var(--neon-gold) / 0.2),
+                0 0 60px hsl(var(--neon-gold) / 0.1);
+  }
+
+  .glow-red {
+    box-shadow: 0 0 20px hsl(var(--neon-red) / 0.4),
+                0 0 40px hsl(var(--neon-red) / 0.2),
+                0 0 60px hsl(var(--neon-red) / 0.1);
+  }
+
+  /* Text Glows */
+  .text-glow-green {
+    text-shadow: 0 0 10px hsl(var(--neon-green) / 0.6),
+                 0 0 20px hsl(var(--neon-green) / 0.4);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsl(var(--neon-gold) / 0.6),
+                 0 0 20px hsl(var(--neon-gold) / 0.4);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 10px hsl(var(--neon-red) / 0.6),
+                 0 0 20px hsl(var(--neon-red) / 0.4);
+  }
+
+  /* Animated gradient background */
+  .gradient-animate {
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Pulse glow animation */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  /* Matrix rain effect */
+  .matrix-char {
+    animation: matrix-fall linear forwards;
+  }
+
+  @keyframes matrix-fall {
+    0% { 
+      opacity: 1;
+      transform: translateY(-100vh);
+    }
+    80% {
+      opacity: 1;
+    }
+    100% { 
+      opacity: 0;
+      transform: translateY(100vh);
+    }
+  }
+}

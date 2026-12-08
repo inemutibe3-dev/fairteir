@@ -1,0 +1,4 @@
+project_id = "tzsppkhgftjxibristfl"
+
+[functions.fetch-fairscore]
+verify_jwt = false
